@@ -60,14 +60,11 @@ def init_db() -> None:
 
             CREATE INDEX IF NOT EXISTS idx_documents_owner_uploaded
                 ON documents (owner_id, uploaded_at DESC);
-
-            CREATE INDEX IF NOT EXISTS idx_documents_public_uploaded
-                ON documents (is_public, uploaded_at DESC);
             """
         )
 
         # Safe migrations for databases created with v1 schema
         _ensure_column(conn, "users", "role", "TEXT NOT NULL DEFAULT 'user'")
         _ensure_column(conn, "documents", "subject", "TEXT NOT NULL DEFAULT 'Chung'")
-        _ensure_column(conn, "documents", "semester", "TEXT NOT NULL DEFAULT 'HK1 2025-2026'")
-        _ensure_column(conn, "documents", "is_public", "INTEGER NOT NULL DEFAULT 1")
+        _ensure_column(conn, "documents", "semester", "TEXT NOT NULL DEFAULT ''")
+        _ensure_column(conn, "documents", "is_public", "INTEGER NOT NULL DEFAULT 0")
