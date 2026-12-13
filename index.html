@@ -19,6 +19,7 @@
     }
 
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
 
     body {
       min-width: 320px;
@@ -30,13 +31,13 @@
         var(--bg);
     }
 
-    button, input { font: inherit; }
+    button, input, select { font: inherit; }
     button, a { -webkit-tap-highlight-color: transparent; }
 
     .page {
       width: min(1120px, calc(100% - 48px));
       margin: 0 auto;
-      padding: 36px 0 56px;
+      padding: 36px 0 92px;
     }
 
     .topbar {
@@ -69,6 +70,14 @@
 
     .brand-icon svg { width: 21px; height: 21px; }
 
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
     .top-note {
       display: flex;
       align-items: center;
@@ -84,6 +93,395 @@
       border-radius: 50%;
       box-shadow: 0 0 0 4px rgba(56, 185, 130, .12);
     }
+
+    .auth-buttons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ghost-button {
+      display: inline-flex;
+      height: 38px;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 14px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid #dfe5ef;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 650;
+      transition: border-color .16s, background .16s, color .16s;
+    }
+
+    .ghost-button:hover {
+      background: #f8faff;
+      border-color: #c5d2eb;
+      color: var(--blue);
+    }
+
+    .nav-primary-button {
+      height: 38px;
+      padding: 0 15px;
+      font-size: 13px;
+    }
+
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .role-badge {
+      padding: 2px 7px;
+      color: #b45309;
+      background: #fef3c7;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+
+    .text-link-button {
+      padding: 0;
+      color: var(--blue);
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .text-link-button:hover { text-decoration: underline; }
+
+    .auth-feedback.info {
+      color: #1f5c41;
+      background: #ecfaf3;
+      border-color: #bde8d2;
+    }
+
+    .wide-modal { width: min(680px, 100%); }
+
+    .admin-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .admin-table th, .admin-table td {
+      height: auto;
+      padding: 11px 14px;
+      font-size: 12px;
+    }
+
+    .role-toggle-button {
+      padding: 5px 10px;
+      color: var(--blue);
+      background: #eef3ff;
+      border: 1px solid #d4e0ff;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .role-toggle-button:hover { background: #e1ebff; }
+    .role-toggle-button:disabled { opacity: .5; cursor: not-allowed; }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      height: 38px;
+      padding: 0 13px 0 6px;
+      background: var(--surface);
+      border: 1px solid #e2e8f1;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(31, 51, 91, .04);
+    }
+
+    .user-avatar {
+      display: grid;
+      width: 26px;
+      height: 26px;
+      place-items: center;
+      color: #fff;
+      background: var(--blue);
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .02em;
+    }
+
+    .user-name {
+      max-width: 150px;
+      overflow: hidden;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 650;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .logout-button {
+      height: 38px;
+      padding: 0 13px;
+      color: #637087;
+      font-size: 12px;
+    }
+
+    .logout-button:hover {
+      color: #c14343;
+      border-color: #f3c8c5;
+      background: #fff4f3;
+    }
+
+    .auth-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding: 13px 18px;
+      background: #eef3ff;
+      border: 1px solid #d7e2ff;
+      border-radius: 14px;
+      color: #2b4482;
+      font-size: 13px;
+    }
+
+    .auth-banner-copy {
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .auth-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+
+    .auth-banner-link {
+      padding: 7px 12px;
+      color: var(--blue);
+      background: #fff;
+      border: 1px solid #cddbff;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background .16s, border-color .16s;
+    }
+
+    .auth-banner-link:hover {
+      background: #f6f9ff;
+      border-color: #9fb8fa;
+    }
+
+    .notice.success {
+      color: #1f6b4b;
+      background: #ecfaf3;
+      border-color: #bde8d2;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      padding: 20px;
+      place-items: center;
+      background: rgba(23, 36, 59, .45);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-backdrop[hidden] { display: none; }
+
+    .auth-modal {
+      position: relative;
+      width: min(430px, 100%);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+      padding: 26px;
+      background: var(--surface);
+      border: 1px solid rgba(226, 232, 241, .95);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(15, 29, 58, .22);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      color: #7c899e;
+      background: transparent;
+      border: 0;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background .15s, color .15s;
+    }
+
+    .modal-close:hover {
+      color: var(--ink);
+      background: #f1f4f9;
+    }
+
+    .modal-close svg { width: 18px; height: 18px; }
+
+    .modal-header { margin-bottom: 18px; padding-right: 32px; }
+
+    .modal-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 760;
+      letter-spacing: -.03em;
+    }
+
+    .modal-subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-bottom: 18px;
+      padding: 4px;
+      background: #f2f5fa;
+      border-radius: 12px;
+    }
+
+    .auth-tab {
+      height: 36px;
+      color: #617087;
+      background: transparent;
+      border: 0;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background .16s, color .16s, box-shadow .16s;
+    }
+
+    .auth-tab.active {
+      color: var(--ink);
+      background: var(--surface);
+      box-shadow: 0 2px 6px rgba(23, 36, 59, .08);
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .auth-form[hidden] { display: none; }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap .text-input {
+      padding-right: 42px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      top: 50%;
+      right: 8px;
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      color: #8492a6;
+      background: transparent;
+      border: 0;
+      border-radius: 7px;
+      transform: translateY(-50%);
+      cursor: pointer;
+    }
+
+    .toggle-password:hover {
+      color: var(--ink);
+      background: #eef2fa;
+    }
+
+    .toggle-password svg { width: 17px; height: 17px; }
+
+    .auth-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #526078;
+      font-size: 13px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-label input {
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      accent-color: var(--blue);
+    }
+
+    .auth-submit {
+      width: 100%;
+      margin-top: 2px;
+    }
+
+    .auth-feedback {
+      display: none;
+      margin-bottom: 14px;
+      padding: 10px 13px;
+      color: #8e3d3d;
+      background: #fff0ef;
+      border: 1px solid #f6d4d1;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .auth-feedback.visible { display: block; }
+
+    .auth-switch {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .auth-switch button {
+      padding: 0;
+      color: var(--blue);
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .auth-switch button:hover { text-decoration: underline; }
 
     .intro { margin-bottom: 28px; }
 
@@ -114,8 +512,8 @@
 
     .upload-card {
       display: grid;
-      grid-template-columns: minmax(190px, 1fr) minmax(220px, 1.2fr) auto;
-      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 16px;
       align-items: end;
       margin-bottom: 26px;
       padding: 22px;
@@ -124,6 +522,130 @@
       border-radius: 18px;
       box-shadow: 0 8px 26px rgba(31, 51, 91, .045);
     }
+
+    .select-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 12px;
+      color: var(--ink);
+      background: #fbfcfe;
+      border: 1px solid #dfe5ef;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color .16s, box-shadow .16s;
+    }
+
+    .select-input:focus {
+      border-color: #8ca5f4;
+      box-shadow: 0 0 0 3px rgba(65, 105, 225, .12);
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 22px;
+      background: #fafbfd;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .filter-select {
+      height: 34px;
+      padding: 0 10px;
+      color: #41516a;
+      background: var(--surface);
+      border: 1px solid #e3e8f0;
+      border-radius: 8px;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .filter-select:focus { border-color: #9db1f5; }
+
+    .course-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 5px;
+    }
+
+    .meta-chip {
+      padding: 2px 7px;
+      color: #54657e;
+      background: #f1f4fa;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 650;
+    }
+
+    .meta-chip.private {
+      color: #9a5b13;
+      background: #fef4e6;
+    }
+
+    .owner-cell {
+      color: #51607a;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .row-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      justify-content: flex-end;
+    }
+
+    .edit-button {
+      padding: 7px 9px;
+      color: #4f6791;
+      background: transparent;
+      border: 0;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .edit-button:hover { color: var(--blue); background: #eef3ff; }
+
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 22px;
+      border-top: 1px solid var(--line);
+      background: #fafbfd;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pagination-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .page-button {
+      height: 32px;
+      padding: 0 12px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid #dfe5ef;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .page-button:hover:not(:disabled) {
+      border-color: #b7c8f0;
+      color: var(--blue);
+    }
+
+    .page-button:disabled { opacity: .45; cursor: not-allowed; }
 
     .field { min-width: 0; }
 
@@ -305,11 +827,12 @@
 
     tbody tr { transition: background .15s; }
     tbody tr:hover { background: #fbfcff; }
-    .col-number { width: 76px; }
-    .col-course { min-width: 210px; }
-    .col-file { min-width: 250px; }
-    .col-size { width: 120px; }
-    .col-action { width: 96px; text-align: right; }
+    .col-number { width: 64px; }
+    .col-course { min-width: 220px; }
+    .col-file { min-width: 220px; }
+    .col-owner { width: 140px; }
+    .col-size { width: 100px; }
+    .col-action { width: 118px; text-align: right; }
     .row-number { color: #98a3b4; font-variant-numeric: tabular-nums; }
     .visually-hidden {
       position: absolute;
@@ -402,11 +925,69 @@
       line-height: 1.6;
     }
 
+    .zalo-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px 8px 8px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid #d9e4fb;
+      border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(0, 104, 255, .16);
+      text-decoration: none;
+      transition: transform .16s, box-shadow .16s, border-color .16s;
+    }
+
+    .zalo-float:hover {
+      transform: translateY(-2px);
+      border-color: #0068ff;
+      box-shadow: 0 14px 32px rgba(0, 104, 255, .24);
+    }
+
+    .zalo-float img {
+      display: block;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex: 0 0 auto;
+    }
+
+    .zalo-float-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .zalo-float-label {
+      color: #0068ff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .zalo-float-phone {
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+    }
+
     @media (max-width: 760px) {
       .page { width: min(100% - 32px, 620px); padding-top: 24px; }
-      .topbar { margin-bottom: 38px; }
+      .topbar { margin-bottom: 32px; gap: 14px; flex-wrap: wrap; }
+      .top-note { display: none; }
+      .auth-banner { flex-direction: column; align-items: flex-start; }
       .upload-card { grid-template-columns: 1fr 1fr; gap: 14px; padding: 17px; }
       .upload-card .primary-button { grid-column: 1 / -1; }
+      .filter-bar { padding: 12px 17px; }
+      .col-owner { display: none; }
       .library-heading { align-items: flex-start; flex-direction: column; padding: 17px; }
       .toolbar { width: 100%; justify-content: space-between; }
       .search-input { width: min(45vw, 220px); }
@@ -414,10 +995,18 @@
     }
 
     @media (max-width: 440px) {
-      .top-note { font-size: 11px; }
+      .topbar { flex-direction: column; align-items: stretch; }
+      .top-actions { justify-content: flex-start; }
+      .auth-buttons, .user-menu { width: 100%; }
+      .auth-buttons button { flex: 1; }
+      .user-pill { flex: 1; min-width: 0; }
+      .auth-modal { padding: 20px; }
       .upload-card { grid-template-columns: 1fr; }
       .upload-card .primary-button { grid-column: auto; }
       .col-size { display: none; }
+      .zalo-float { right: 14px; bottom: 14px; padding: 6px 12px 6px 6px; gap: 8px; }
+      .zalo-float img { width: 32px; height: 32px; }
+      .zalo-float-phone { font-size: 12px; }
     }
   </style>
 </head>
@@ -433,7 +1022,23 @@
         </span>
         <span>Thư viện học liệu</span>
       </div>
-      <div class="top-note"><span class="status-dot"></span> Không gian học tập của bạn</div>
+      <div class="top-actions">
+        <div class="top-note" id="top-note"><span class="status-dot"></span> Không gian học tập của bạn</div>
+        <div class="auth-buttons" id="auth-buttons">
+          <button class="ghost-button" id="open-login-button" type="button">Đăng nhập</button>
+          <button class="primary-button nav-primary-button" id="open-register-button" type="button">Tạo tài khoản</button>
+        </div>
+        <div class="user-menu" id="user-menu" hidden>
+          <div class="user-pill" id="user-pill">
+            <span class="user-avatar" id="user-avatar" aria-hidden="true">?</span>
+            <span class="user-name" id="user-name"></span>
+            <span class="role-badge" id="user-role-badge" hidden>ADMIN</span>
+          </div>
+          <button class="ghost-button logout-button" id="open-admin-button" type="button" hidden>Quản trị</button>
+          <button class="ghost-button logout-button" id="open-password-button" type="button">Đổi mật khẩu</button>
+          <button class="ghost-button logout-button" id="logout-button" type="button">Đăng xuất</button>
+        </div>
+      </div>
     </header>
 
     <section class="intro">
@@ -442,10 +1047,29 @@
       <p class="intro-copy">Tải lên tài liệu PDF, sắp xếp theo học phần và mở lại bất cứ lúc nào ngay trên trình duyệt của bạn.</p>
     </section>
 
+    <div class="auth-banner" id="auth-banner">
+      <p class="auth-banner-copy">Đăng nhập hoặc tạo tài khoản để tải lên và quản lý kho học liệu riêng của bạn.</p>
+      <div class="auth-banner-actions">
+        <button class="auth-banner-link" id="banner-login-button" type="button">Đăng nhập</button>
+        <button class="auth-banner-link" id="banner-register-button" type="button">Tạo tài khoản</button>
+      </div>
+    </div>
+
     <form class="upload-card" id="upload-form">
       <div class="field">
         <label for="course-input">Tên học phần</label>
         <input class="text-input" id="course-input" name="course" type="text" maxlength="120" placeholder="Ví dụ: Cơ sở dữ liệu" required>
+      </div>
+      <div class="field">
+        <label for="subject-input">Nhóm môn</label>
+        <select class="select-input" id="subject-input" name="subject">
+          <option value="Công nghệ thông tin">Công nghệ thông tin</option>
+          <option value="Kinh tế - Kế toán">Kinh tế - Kế toán</option>
+          <option value="Toán - Khoa học cơ bản">Toán - Khoa học cơ bản</option>
+          <option value="Ngoại ngữ">Ngoại ngữ</option>
+          <option value="Kỹ năng - Đại cương">Kỹ năng - Đại cương</option>
+          <option value="Khác">Khác</option>
+        </select>
       </div>
       <div class="field">
         <label for="file-input">Chọn tài liệu PDF</label>
@@ -465,8 +1089,8 @@
       <div class="library-heading">
         <div>
           <h2 class="library-title" id="library-title">Danh sách học liệu</h2>
-          <!-- GHI CHÚ: Danh sách gồm tài liệu khai báo sẵn, liên kết ngoài và tài liệu tải lên từ trình duyệt. -->
-          <p class="library-subtitle">Tài liệu có sẵn và tài liệu đã tải lên từ trình duyệt này</p>
+          <!-- GHI CHÚ: Danh sách gồm tài liệu khai báo sẵn và tài liệu người dùng tải lên máy chủ FastAPI. -->
+          <p class="library-subtitle">Tài liệu có sẵn và tài liệu cá nhân lưu trên máy chủ</p>
         </div>
         <div class="toolbar">
           <span class="count" id="count-label" aria-live="polite">0 tài liệu</span>
@@ -478,19 +1102,32 @@
           </label>
         </div>
       </div>
+      <div class="filter-bar">
+        <select class="filter-select" id="filter-subject" aria-label="Lọc theo nhóm môn">
+          <option value="">Tất cả nhóm môn</option>
+        </select>
+      </div>
       <div class="table-scroll">
         <table>
           <thead>
             <tr>
               <th class="col-number" scope="col">STT</th>
-              <th class="col-course" scope="col">Tên học phần</th>
+              <th class="col-course" scope="col">Học phần &amp; Phân loại</th>
               <th class="col-file" scope="col">Đường link file</th>
+              <th class="col-owner" scope="col">Người đăng</th>
               <th class="col-size" scope="col">Dung lượng</th>
               <th class="col-action" scope="col"><span class="visually-hidden">Thao tác</span></th>
             </tr>
           </thead>
           <tbody id="file-list"></tbody>
         </table>
+      </div>
+      <div class="pagination-bar" id="pagination-bar" hidden>
+        <span id="pagination-info">Trang 1 / 1</span>
+        <div class="pagination-actions">
+          <button class="page-button" id="prev-page-button" type="button">← Trước</button>
+          <button class="page-button" id="next-page-button" type="button">Sau →</button>
+        </div>
       </div>
       <div class="empty-state" id="empty-state">
         <div class="empty-icon" aria-hidden="true">
@@ -502,94 +1139,489 @@
         <p class="empty-copy" id="empty-copy">Tải lên file PDF đầu tiên để bắt đầu thư viện của bạn.</p>
       </div>
     </section>
-    <!-- GHI CHÚ: Tài liệu khai báo sẵn có thể trỏ tới file dự án hoặc Google Drive; file tải bằng biểu mẫu chỉ lưu trên trình duyệt hiện tại. -->
-    <p class="footer-note">Tài liệu khai báo sẵn mở từ website hoặc Google Drive; tài liệu tải bằng biểu mẫu được lưu riêng trên trình duyệt và thiết bị này.</p>
+    <!-- GHI CHÚ: Tài liệu và tài khoản được quản lý bởi backend Python + FastAPI. -->
+    <p class="footer-note">Tài liệu và tài khoản được lưu trữ và xác thực qua máy chủ backend Python + FastAPI.</p>
   </main>
+
+  <div class="modal-backdrop" id="auth-modal-backdrop" hidden>
+    <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <button class="modal-close" id="auth-modal-close" type="button" aria-label="Đóng hộp thoại">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <div class="modal-header">
+        <h2 class="modal-title" id="auth-modal-title">Đăng nhập</h2>
+        <p class="modal-subtitle" id="auth-modal-subtitle">Truy cập không gian học liệu cá nhân của bạn.</p>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Chọn chế độ tài khoản">
+        <button class="auth-tab active" id="tab-login" type="button" role="tab" aria-selected="true" aria-controls="login-form">Đăng nhập</button>
+        <button class="auth-tab" id="tab-register" type="button" role="tab" aria-selected="false" aria-controls="register-form">Tạo tài khoản</button>
+      </div>
+
+      <div class="auth-feedback" id="auth-feedback" role="alert"></div>
+
+      <form class="auth-form" id="login-form" novalidate>
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input class="text-input" id="login-email" name="email" type="email" autocomplete="email" placeholder="ban@example.com" required>
+        </div>
+        <div class="field">
+          <label for="login-password">Mật khẩu</label>
+          <div class="password-wrap">
+            <input class="text-input" id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required>
+            <button class="toggle-password" type="button" data-toggle-password="login-password" aria-label="Hiện mật khẩu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="auth-row">
+          <label class="checkbox-label">
+            <input id="login-remember" type="checkbox" checked>
+            <span>Ghi nhớ đăng nhập</span>
+          </label>
+          <button class="text-link-button" id="switch-to-forgot" type="button">Quên mật khẩu?</button>
+        </div>
+        <button class="primary-button auth-submit" id="login-submit" type="submit">Đăng nhập</button>
+        <p class="auth-switch">Chưa có tài khoản? <button type="button" id="switch-to-register">Tạo tài khoản ngay</button></p>
+      </form>
+
+      <form class="auth-form" id="forgot-form" novalidate hidden>
+        <div class="field">
+          <label for="forgot-email">Email tài khoản</label>
+          <input class="text-input" id="forgot-email" name="email" type="email" autocomplete="email" placeholder="ban@example.com" required>
+        </div>
+        <button class="primary-button auth-submit" id="forgot-submit" type="submit">Gửi mã đặt lại mật khẩu</button>
+        <div id="reset-step-fields" hidden style="display:flex;flex-direction:column;gap:14px;margin-top:4px;padding-top:14px;border-top:1px solid var(--line);">
+          <div class="field">
+            <label for="reset-code">Mã xác nhận (8 ký tự)</label>
+            <input class="text-input" id="reset-code" type="text" maxlength="32" placeholder="Nhập mã nhận được">
+          </div>
+          <div class="field">
+            <label for="reset-new-password">Mật khẩu mới</label>
+            <input class="text-input" id="reset-new-password" type="password" placeholder="Tối thiểu 6 ký tự">
+          </div>
+          <button class="primary-button auth-submit" id="reset-submit" type="button">Xác nhận đặt lại mật khẩu</button>
+        </div>
+        <p class="auth-switch"><button type="button" id="back-to-login">← Quay lại đăng nhập</button></p>
+      </form>
+
+      <form class="auth-form" id="register-form" novalidate hidden>
+        <div class="field">
+          <label for="register-name">Họ và tên</label>
+          <input class="text-input" id="register-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Ví dụ: Nguyễn Văn A" required>
+        </div>
+        <div class="field">
+          <label for="register-email">Email</label>
+          <input class="text-input" id="register-email" name="email" type="email" autocomplete="email" placeholder="ban@example.com" required>
+        </div>
+        <div class="field">
+          <label for="register-password">Mật khẩu</label>
+          <div class="password-wrap">
+            <input class="text-input" id="register-password" name="password" type="password" autocomplete="new-password" placeholder="Tối thiểu 6 ký tự" required>
+            <button class="toggle-password" type="button" data-toggle-password="register-password" aria-label="Hiện mật khẩu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="register-confirm">Xác nhận mật khẩu</label>
+          <div class="password-wrap">
+            <input class="text-input" id="register-confirm" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu" required>
+            <button class="toggle-password" type="button" data-toggle-password="register-confirm" aria-label="Hiện mật khẩu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <button class="primary-button auth-submit" id="register-submit" type="submit">Tạo tài khoản</button>
+        <p class="auth-switch">Đã có tài khoản? <button type="button" id="switch-to-login">Đăng nhập</button></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Đổi mật khẩu -->
+  <div class="modal-backdrop" id="password-modal-backdrop" hidden>
+    <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="password-modal-title">
+      <button class="modal-close" id="password-modal-close" type="button" aria-label="Đóng hộp thoại">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+      </button>
+      <div class="modal-header">
+        <h2 class="modal-title" id="password-modal-title">Đổi mật khẩu</h2>
+        <p class="modal-subtitle">Cập nhật mật khẩu mới để bảo vệ tài khoản của bạn.</p>
+      </div>
+      <div class="auth-feedback" id="password-feedback" role="alert"></div>
+      <form class="auth-form" id="change-password-form" novalidate>
+        <div class="field">
+          <label for="current-password">Mật khẩu hiện tại</label>
+          <input class="text-input" id="current-password" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="field">
+          <label for="new-password">Mật khẩu mới</label>
+          <input class="text-input" id="new-password" type="password" autocomplete="new-password" placeholder="Tối thiểu 6 ký tự" required>
+        </div>
+        <div class="field">
+          <label for="confirm-new-password">Xác nhận mật khẩu mới</label>
+          <input class="text-input" id="confirm-new-password" type="password" autocomplete="new-password" required>
+        </div>
+        <button class="primary-button auth-submit" id="change-password-submit" type="submit">Lưu mật khẩu mới</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Sửa tài liệu -->
+  <div class="modal-backdrop" id="edit-modal-backdrop" hidden>
+    <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+      <button class="modal-close" id="edit-modal-close" type="button" aria-label="Đóng hộp thoại">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+      </button>
+      <div class="modal-header">
+        <h2 class="modal-title" id="edit-modal-title">Chỉnh sửa tài liệu</h2>
+        <p class="modal-subtitle" id="edit-modal-subtitle">Cập nhật tên học phần và nhóm môn.</p>
+      </div>
+      <div class="auth-feedback" id="edit-feedback" role="alert"></div>
+      <form class="auth-form" id="edit-doc-form" novalidate>
+        <div class="field">
+          <label for="edit-course">Tên học phần</label>
+          <input class="text-input" id="edit-course" type="text" maxlength="120" required>
+        </div>
+        <div class="field">
+          <label for="edit-subject">Nhóm môn</label>
+          <select class="select-input" id="edit-subject">
+            <option value="Công nghệ thông tin">Công nghệ thông tin</option>
+            <option value="Kinh tế - Kế toán">Kinh tế - Kế toán</option>
+            <option value="Toán - Khoa học cơ bản">Toán - Khoa học cơ bản</option>
+            <option value="Ngoại ngữ">Ngoại ngữ</option>
+            <option value="Kỹ năng - Đại cương">Kỹ năng - Đại cương</option>
+            <option value="Khác">Khác</option>
+          </select>
+        </div>
+        <button class="primary-button auth-submit" id="edit-doc-submit" type="submit">Lưu thay đổi</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Quản trị Admin -->
+  <div class="modal-backdrop" id="admin-modal-backdrop" hidden>
+    <div class="auth-modal wide-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+      <button class="modal-close" id="admin-modal-close" type="button" aria-label="Đóng hộp thoại">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+      </button>
+      <div class="modal-header">
+        <h2 class="modal-title" id="admin-modal-title">Quản trị người dùng</h2>
+        <p class="modal-subtitle">Quản lý vai trò thành viên. Với quyền Admin, bạn cũng có thể sửa hoặc xóa bất kỳ tài liệu nào trong thư viện.</p>
+      </div>
+      <div class="auth-feedback" id="admin-feedback" role="alert"></div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Họ và tên</th>
+              <th>Email</th>
+              <th>Vai trò</th>
+              <th>Số tài liệu</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="admin-user-list"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <a class="zalo-float" href="https://zalo.me/0366493113" target="_blank" rel="noopener noreferrer" aria-label="Liên hệ Zalo 0366493113">
+    <img src="file/zalo-icon.png" alt="Zalo">
+    <span class="zalo-float-text">
+      <span class="zalo-float-label">Zalo hỗ trợ</span>
+      <span class="zalo-float-phone">0366493113</span>
+    </span>
+  </a>
 
   <script>
     (function () {
       "use strict";
 
-      var databaseName = "thu-vien-hoc-lieu";
-      var databaseVersion = 1;
-      var database = null;
-      var files = [];
-      // GHI CHÚ: Khai báo tài liệu có sẵn tại đây; fileUrl có thể là đường dẫn trong dự án hoặc URL Google Drive.
-      var bundledFiles = [
-        // GHI CHÚ: Tên học phần tạm lấy theo tên file; fileUrl mã hóa ký tự % trong tên PDF.
+      var bundledFallbackFiles = [
         {
           id: "nlkt1-tn20",
           course: "NLKT1_TN20%",
+          subject: "Kinh tế - Kế toán",
+          ownerId: null,
+          ownerName: "Hệ thống",
           fileName: "NLKT1_TN20%.pdf",
           fileUrl: "file/NLKT1_TN20%25.pdf",
           size: 14663961,
-          bundled: true
+          uploadedAt: 0,
+          bundled: true,
+          canEdit: false,
+          canDelete: false
         }
       ];
-      var objectUrls = new Map();
+      var apiBase = (window.location.protocol === "file:" || window.location.port === "5500")
+        ? "http://127.0.0.1:8000"
+        : "";
+      var currentUser = null;
+      var files = [];
+      var currentPage = 1;
+      var totalPages = 1;
+      var totalCount = 0;
+      var pageSize = 8;
+      var editingDocId = null;
+      var searchDebounce = null;
+      var noticeTimer = null;
+
       var form = document.getElementById("upload-form");
       var courseInput = document.getElementById("course-input");
+      var subjectInput = document.getElementById("subject-input");
       var fileInput = document.getElementById("file-input");
       var uploadButton = document.getElementById("upload-button");
+
       var list = document.getElementById("file-list");
       var emptyState = document.getElementById("empty-state");
       var emptyTitle = document.getElementById("empty-title");
       var emptyCopy = document.getElementById("empty-copy");
       var countLabel = document.getElementById("count-label");
       var searchInput = document.getElementById("search-input");
+      var filterSubject = document.getElementById("filter-subject");
+      var paginationBar = document.getElementById("pagination-bar");
+      var paginationInfo = document.getElementById("pagination-info");
+      var prevPageButton = document.getElementById("prev-page-button");
+      var nextPageButton = document.getElementById("next-page-button");
       var notice = document.getElementById("notice");
 
-      function openDatabase() {
-        return new Promise(function (resolve, reject) {
-          var request = window.indexedDB.open(databaseName, databaseVersion);
-          request.onupgradeneeded = function () {
-            var store = request.result.createObjectStore("documents", { keyPath: "id" });
-            store.createIndex("uploadedAt", "uploadedAt");
-          };
-          request.onsuccess = function () { resolve(request.result); };
-          request.onerror = function () { reject(request.error || new Error("Không thể mở kho lưu tài liệu.")); };
-        });
+      var authButtons = document.getElementById("auth-buttons");
+      var userMenu = document.getElementById("user-menu");
+      var userPill = document.getElementById("user-pill");
+      var userAvatar = document.getElementById("user-avatar");
+      var userNameLabel = document.getElementById("user-name");
+      var userRoleBadge = document.getElementById("user-role-badge");
+      var openAdminButton = document.getElementById("open-admin-button");
+      var openPasswordButton = document.getElementById("open-password-button");
+      var authBanner = document.getElementById("auth-banner");
+      var openLoginButton = document.getElementById("open-login-button");
+      var openRegisterButton = document.getElementById("open-register-button");
+      var bannerLoginButton = document.getElementById("banner-login-button");
+      var bannerRegisterButton = document.getElementById("banner-register-button");
+      var logoutButton = document.getElementById("logout-button");
+
+      var modalBackdrop = document.getElementById("auth-modal-backdrop");
+      var modalCloseButton = document.getElementById("auth-modal-close");
+      var modalTitle = document.getElementById("auth-modal-title");
+      var modalSubtitle = document.getElementById("auth-modal-subtitle");
+      var tabLogin = document.getElementById("tab-login");
+      var tabRegister = document.getElementById("tab-register");
+      var authTabs = document.querySelector(".auth-tabs");
+      var authFeedback = document.getElementById("auth-feedback");
+      var loginForm = document.getElementById("login-form");
+      var loginEmailInput = document.getElementById("login-email");
+      var loginPasswordInput = document.getElementById("login-password");
+      var loginRememberInput = document.getElementById("login-remember");
+      var loginSubmitButton = document.getElementById("login-submit");
+      var switchToForgotButton = document.getElementById("switch-to-forgot");
+      var forgotForm = document.getElementById("forgot-form");
+      var forgotEmailInput = document.getElementById("forgot-email");
+      var forgotSubmitButton = document.getElementById("forgot-submit");
+      var resetStepFields = document.getElementById("reset-step-fields");
+      var resetCodeInput = document.getElementById("reset-code");
+      var resetNewPasswordInput = document.getElementById("reset-new-password");
+      var resetSubmitButton = document.getElementById("reset-submit");
+      var backToLoginButton = document.getElementById("back-to-login");
+
+      var registerForm = document.getElementById("register-form");
+      var registerNameInput = document.getElementById("register-name");
+      var registerEmailInput = document.getElementById("register-email");
+      var registerPasswordInput = document.getElementById("register-password");
+      var registerConfirmInput = document.getElementById("register-confirm");
+      var registerSubmitButton = document.getElementById("register-submit");
+      var switchToRegisterButton = document.getElementById("switch-to-register");
+      var switchToLoginButton = document.getElementById("switch-to-login");
+
+      var passwordModalBackdrop = document.getElementById("password-modal-backdrop");
+      var passwordModalClose = document.getElementById("password-modal-close");
+      var passwordFeedback = document.getElementById("password-feedback");
+      var changePasswordForm = document.getElementById("change-password-form");
+      var currentPasswordInput = document.getElementById("current-password");
+      var newPasswordInput = document.getElementById("new-password");
+      var confirmNewPasswordInput = document.getElementById("confirm-new-password");
+      var changePasswordSubmit = document.getElementById("change-password-submit");
+
+      var editModalBackdrop = document.getElementById("edit-modal-backdrop");
+      var editModalClose = document.getElementById("edit-modal-close");
+      var editFeedback = document.getElementById("edit-feedback");
+      var editDocForm = document.getElementById("edit-doc-form");
+      var editCourseInput = document.getElementById("edit-course");
+      var editSubjectInput = document.getElementById("edit-subject");
+      var editDocSubmit = document.getElementById("edit-doc-submit");
+
+      var adminModalBackdrop = document.getElementById("admin-modal-backdrop");
+      var adminModalClose = document.getElementById("admin-modal-close");
+      var adminFeedback = document.getElementById("admin-feedback");
+      var adminUserList = document.getElementById("admin-user-list");
+
+      async function apiRequest(path, options) {
+        var config = Object.assign({ credentials: "include" }, options || {});
+        var response;
+        try {
+          response = await window.fetch(apiBase + path, config);
+        } catch (networkError) {
+          throw new Error("Hệ thống tạm thời chưa kết nối được máy chủ. Vui lòng thử lại sau.");
+        }
+
+        if (response.status === 204) {
+          return null;
+        }
+
+        var data = null;
+        try {
+          data = await response.json();
+        } catch (parseError) {
+          data = null;
+        }
+
+        if (!response.ok) {
+          var detail = data && data.detail
+            ? (typeof data.detail === "string" ? data.detail : "Dữ liệu gửi lên chưa hợp lệ.")
+            : "Có lỗi xảy ra từ máy chủ (" + response.status + ").";
+          throw new Error(detail);
+        }
+        return data;
       }
 
-      function readAllDocuments() {
-        return new Promise(function (resolve, reject) {
-          var transaction = database.transaction("documents", "readonly");
-          var request = transaction.objectStore("documents").getAll();
-          request.onsuccess = function () {
-            resolve(request.result.sort(function (a, b) { return b.uploadedAt - a.uploadedAt; }));
-          };
-          request.onerror = function () { reject(request.error || new Error("Không thể đọc danh sách tài liệu.")); };
-        });
+      function getInitials(name) {
+        var parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+        if (parts.length === 0) return "?";
+        if (parts.length === 1) return parts[0].slice(0, 2).toLocaleUpperCase("vi");
+        return (parts[0][0] + parts[parts.length - 1][0]).toLocaleUpperCase("vi");
       }
 
-      function saveDocument(documentRecord) {
-        return new Promise(function (resolve, reject) {
-          var transaction = database.transaction("documents", "readwrite");
-          transaction.objectStore("documents").put(documentRecord);
-          transaction.oncomplete = resolve;
-          transaction.onerror = function () { reject(transaction.error || new Error("Không thể lưu tài liệu.")); };
-          transaction.onabort = function () { reject(transaction.error || new Error("Lưu tài liệu đã bị hủy.")); };
-        });
+      function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
       }
 
-      function deleteDocument(id) {
-        return new Promise(function (resolve, reject) {
-          var transaction = database.transaction("documents", "readwrite");
-          transaction.objectStore("documents").delete(id);
-          transaction.oncomplete = resolve;
-          transaction.onerror = function () { reject(transaction.error || new Error("Không thể xóa tài liệu.")); };
-          transaction.onabort = function () { reject(transaction.error || new Error("Xóa tài liệu đã bị hủy.")); };
-        });
+      function setBoxFeedback(el, message, isInfo) {
+        if (!message) {
+          el.textContent = "";
+          el.classList.remove("visible", "info");
+          return;
+        }
+        el.textContent = message;
+        el.classList.toggle("info", Boolean(isInfo));
+        el.classList.add("visible");
       }
 
-      function showNotice(message) {
+      function setAuthMode(mode) {
+        setBoxFeedback(authFeedback, "");
+        var isLogin = mode === "login";
+        var isRegister = mode === "register";
+        var isForgot = mode === "forgot";
+
+        authTabs.hidden = isForgot;
+        tabLogin.classList.toggle("active", isLogin);
+        tabLogin.setAttribute("aria-selected", String(isLogin));
+        tabRegister.classList.toggle("active", isRegister);
+        tabRegister.setAttribute("aria-selected", String(isRegister));
+
+        loginForm.hidden = !isLogin;
+        registerForm.hidden = !isRegister;
+        forgotForm.hidden = !isForgot;
+        if (isForgot) {
+          resetStepFields.hidden = true;
+          forgotForm.reset();
+        }
+
+        if (isRegister) {
+          modalTitle.textContent = "Tạo tài khoản";
+          modalSubtitle.textContent = "Tạo tài khoản mới để chia sẻ và quản lý học liệu.";
+          registerNameInput.focus();
+        } else if (isForgot) {
+          modalTitle.textContent = "Quên mật khẩu";
+          modalSubtitle.textContent = "Nhập email đã đăng ký để nhận mã đặt lại mật khẩu.";
+          forgotEmailInput.focus();
+        } else {
+          modalTitle.textContent = "Đăng nhập";
+          modalSubtitle.textContent = "Truy cập không gian học liệu của bạn.";
+          loginEmailInput.focus();
+        }
+      }
+
+      function openBackdrop(backdrop) {
+        backdrop.hidden = false;
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeAllModals() {
+        modalBackdrop.hidden = true;
+        passwordModalBackdrop.hidden = true;
+        editModalBackdrop.hidden = true;
+        adminModalBackdrop.hidden = true;
+        document.body.style.overflow = "";
+        setBoxFeedback(authFeedback, "");
+        setBoxFeedback(passwordFeedback, "");
+        setBoxFeedback(editFeedback, "");
+        setBoxFeedback(adminFeedback, "");
+      }
+
+      function openAuthModal(mode, initialMessage) {
+        openBackdrop(modalBackdrop);
+        setAuthMode(mode);
+        if (initialMessage) {
+          setBoxFeedback(authFeedback, initialMessage);
+        }
+      }
+
+      function renderAuthUI() {
+        var isAdmin = Boolean(currentUser && currentUser.role === "admin");
+        if (currentUser) {
+          authButtons.hidden = true;
+          authBanner.hidden = true;
+          userMenu.hidden = false;
+          userAvatar.textContent = getInitials(currentUser.name);
+          userNameLabel.textContent = currentUser.name;
+          userPill.title = currentUser.name + " (" + currentUser.email + ")";
+          userRoleBadge.hidden = !isAdmin;
+          openAdminButton.hidden = !isAdmin;
+        } else {
+          authButtons.hidden = false;
+          authBanner.hidden = false;
+          userMenu.hidden = true;
+          userRoleBadge.hidden = true;
+          openAdminButton.hidden = true;
+          userAvatar.textContent = "?";
+          userNameLabel.textContent = "";
+          userPill.title = "";
+        }
+      }
+
+      function showNotice(message, type) {
+        if (noticeTimer) {
+          window.clearTimeout(noticeTimer);
+          noticeTimer = null;
+        }
         notice.textContent = message;
+        notice.classList.toggle("success", type === "success");
         notice.classList.add("visible");
+        if (type === "success") {
+          noticeTimer = window.setTimeout(clearNotice, 4500);
+        }
       }
 
       function clearNotice() {
+        if (noticeTimer) {
+          window.clearTimeout(noticeTimer);
+          noticeTimer = null;
+        }
         notice.textContent = "";
-        notice.classList.remove("visible");
+        notice.classList.remove("visible", "success");
       }
 
       function formatSize(bytes) {
@@ -604,17 +1636,31 @@
         return cell;
       }
 
-      function render() {
-        var query = searchInput.value.trim().toLocaleLowerCase("vi");
-        var visibleFiles = files.filter(function (file) {
-          return file.course.toLocaleLowerCase("vi").includes(query) ||
-            file.fileName.toLocaleLowerCase("vi").includes(query);
+      function populateSelect(selectEl, values, placeholder) {
+        var previous = selectEl.value;
+        selectEl.replaceChildren();
+        var defaultOption = document.createElement("option");
+        defaultOption.value = "";
+        defaultOption.textContent = placeholder;
+        selectEl.appendChild(defaultOption);
+        values.forEach(function (val) {
+          var opt = document.createElement("option");
+          opt.value = val;
+          opt.textContent = val;
+          selectEl.appendChild(opt);
         });
+        if (values.includes(previous)) {
+          selectEl.value = previous;
+        }
+      }
 
+      function render() {
         list.replaceChildren();
-        visibleFiles.forEach(function (file, index) {
+        var startIndex = (currentPage - 1) * pageSize;
+
+        files.forEach(function (file, index) {
           var row = document.createElement("tr");
-          row.appendChild(makeCell("row-number", String(index + 1)));
+          row.appendChild(makeCell("row-number", String(startIndex + index + 1)));
 
           var courseCell = makeCell("col-course");
           var courseName = document.createElement("div");
@@ -622,12 +1668,20 @@
           courseName.textContent = file.course;
           courseName.title = file.course;
           courseCell.appendChild(courseName);
+
+          var meta = document.createElement("div");
+          meta.className = "course-meta";
+          var subjectChip = document.createElement("span");
+          subjectChip.className = "meta-chip";
+          subjectChip.textContent = file.subject || "Khác";
+          meta.appendChild(subjectChip);
+          courseCell.appendChild(meta);
           row.appendChild(courseCell);
 
           var fileCell = makeCell("col-file");
           var link = document.createElement("a");
           link.className = "file-link";
-          link.href = file.fileUrl || objectUrls.get(file.id);
+          link.href = file.fileUrl.startsWith("/") ? (apiBase + file.fileUrl) : file.fileUrl;
           link.target = "_blank";
           link.rel = "noopener";
           link.setAttribute("aria-label", "Mở file PDF " + file.fileName);
@@ -643,34 +1697,82 @@
           fileCell.appendChild(link);
           row.appendChild(fileCell);
 
-          // GHI CHÚ: PDF có sẵn trong dự án dùng dung lượng khai báo ở bundledFiles.
+          row.appendChild(makeCell("owner-cell col-owner", file.ownerName || "Hệ thống"));
           row.appendChild(makeCell("file-size col-size", file.size ? formatSize(file.size) : "—"));
 
           var actionCell = makeCell("col-action");
-          // GHI CHÚ: File đóng gói cùng website không xóa khỏi IndexedDB; muốn gỡ hãy bỏ khỏi bundledFiles.
-          if (!file.bundled) {
-            var deleteButton = document.createElement("button");
-            deleteButton.className = "delete-button";
-            deleteButton.type = "button";
-            deleteButton.textContent = "Xóa";
-            deleteButton.setAttribute("aria-label", "Xóa " + file.fileName);
-            deleteButton.addEventListener("click", function () { removeFile(file); });
-            actionCell.appendChild(deleteButton);
+          if (file.canEdit || file.canDelete) {
+            var actions = document.createElement("div");
+            actions.className = "row-actions";
+            if (file.canEdit) {
+              var editButton = document.createElement("button");
+              editButton.className = "edit-button";
+              editButton.type = "button";
+              editButton.textContent = "Sửa";
+              editButton.addEventListener("click", function () { openEditModal(file); });
+              actions.appendChild(editButton);
+            }
+            if (file.canDelete) {
+              var deleteButton = document.createElement("button");
+              deleteButton.className = "delete-button";
+              deleteButton.type = "button";
+              deleteButton.textContent = "Xóa";
+              deleteButton.setAttribute("aria-label", "Xóa " + file.fileName);
+              deleteButton.addEventListener("click", function () { removeFile(file); });
+              actions.appendChild(deleteButton);
+            }
+            actionCell.appendChild(actions);
           }
           row.appendChild(actionCell);
           list.appendChild(row);
         });
 
-        countLabel.textContent = files.length + " tài liệu";
-        emptyState.hidden = visibleFiles.length > 0;
-        document.querySelector(".table-scroll").hidden = visibleFiles.length === 0;
-        if (files.length > 0 && visibleFiles.length === 0) {
-          emptyTitle.textContent = "Không tìm thấy tài liệu";
-          emptyCopy.textContent = "Thử tìm với tên học phần hoặc tên file khác.";
+        countLabel.textContent = totalCount + " tài liệu";
+        emptyState.hidden = files.length > 0;
+        document.querySelector(".table-scroll").hidden = files.length === 0;
+        paginationBar.hidden = totalCount === 0;
+        paginationInfo.textContent = "Trang " + currentPage + " / " + totalPages + " (" + totalCount + " tài liệu)";
+        prevPageButton.disabled = currentPage <= 1;
+        nextPageButton.disabled = currentPage >= totalPages;
+
+        var hasActiveFilter = Boolean(searchInput.value.trim() || filterSubject.value);
+        if (hasActiveFilter && files.length === 0) {
+          emptyTitle.textContent = "Không tìm thấy tài liệu phù hợp";
+          emptyCopy.textContent = "Thử thay đổi từ khóa hoặc bộ lọc nhóm môn.";
         } else {
           emptyTitle.textContent = "Chưa có tài liệu nào";
-          emptyCopy.textContent = "Tải lên file PDF đầu tiên để bắt đầu thư viện của bạn.";
+          emptyCopy.textContent = "Tải lên file PDF đầu tiên để bắt đầu thư viện cá nhân của bạn.";
         }
+      }
+
+      async function loadDocuments(page) {
+        if (typeof page === "number") {
+          currentPage = page;
+        }
+        var params = new URLSearchParams();
+        if (searchInput.value.trim()) params.set("q", searchInput.value.trim());
+        if (filterSubject.value) params.set("subject", filterSubject.value);
+        params.set("page", String(currentPage));
+        params.set("page_size", String(pageSize));
+
+        var data = await apiRequest("/api/documents?" + params.toString());
+        files = data.items || [];
+        totalCount = data.total || 0;
+        currentPage = data.page || 1;
+        totalPages = data.totalPages || 1;
+        if (data.filters) {
+          populateSelect(filterSubject, data.filters.subjects || [], "Tất cả nhóm môn");
+        }
+        render();
+      }
+
+      function openEditModal(file) {
+        editingDocId = file.id;
+        editCourseInput.value = file.course;
+        editSubjectInput.value = file.subject || "Khác";
+        setBoxFeedback(editFeedback, "");
+        openBackdrop(editModalBackdrop);
+        editCourseInput.focus();
       }
 
       async function removeFile(file) {
@@ -678,19 +1780,75 @@
         if (!confirmed) return;
         clearNotice();
         try {
-          await deleteDocument(file.id);
-          URL.revokeObjectURL(objectUrls.get(file.id));
-          objectUrls.delete(file.id);
-          files = files.filter(function (item) { return item.id !== file.id; });
-          render();
+          await apiRequest("/api/documents/" + encodeURIComponent(file.id), { method: "DELETE" });
+          await loadDocuments(currentPage);
+          showNotice('Đã xóa tài liệu "' + file.fileName + '".', "success");
         } catch (error) {
           showNotice(error.message || "Không thể xóa tài liệu. Vui lòng thử lại.");
+        }
+      }
+
+      async function loadAdminUsers() {
+        setBoxFeedback(adminFeedback, "");
+        adminUserList.replaceChildren();
+        try {
+          var users = await apiRequest("/api/admin/users");
+          users.forEach(function (u) {
+            var tr = document.createElement("tr");
+            tr.appendChild(makeCell("", u.name));
+            tr.appendChild(makeCell("", u.email));
+
+            var roleCell = makeCell("");
+            var badge = document.createElement("span");
+            badge.className = u.role === "admin" ? "role-badge" : "meta-chip";
+            badge.textContent = u.role === "admin" ? "ADMIN" : "USER";
+            roleCell.appendChild(badge);
+            tr.appendChild(roleCell);
+
+            tr.appendChild(makeCell("", String(u.documentCount)));
+
+            var actCell = makeCell("");
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "role-toggle-button";
+            var nextRole = u.role === "admin" ? "user" : "admin";
+            btn.textContent = u.role === "admin" ? "Hạ xuống User" : "Cấp quyền Admin";
+            btn.addEventListener("click", async function () {
+              btn.disabled = true;
+              setBoxFeedback(adminFeedback, "");
+              try {
+                await apiRequest("/api/admin/users/" + encodeURIComponent(u.id) + "/role", {
+                  method: "PATCH",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ role: nextRole })
+                });
+                await loadAdminUsers();
+                if (currentUser && currentUser.id === u.id) {
+                  currentUser.role = nextRole;
+                  renderAuthUI();
+                  await loadDocuments(currentPage);
+                }
+              } catch (err) {
+                setBoxFeedback(adminFeedback, err.message || "Không thể cập nhật vai trò.");
+                btn.disabled = false;
+              }
+            });
+            actCell.appendChild(btn);
+            tr.appendChild(actCell);
+            adminUserList.appendChild(tr);
+          });
+        } catch (error) {
+          setBoxFeedback(adminFeedback, error.message || "Không thể tải danh sách người dùng.");
         }
       }
 
       form.addEventListener("submit", async function (event) {
         event.preventDefault();
         clearNotice();
+        if (!currentUser) {
+          openAuthModal("login", "Vui lòng đăng nhập hoặc tạo tài khoản để tải tài liệu lên.");
+          return;
+        }
         var course = courseInput.value.trim();
         var file = fileInput.files && fileInput.files[0];
         if (!course) {
@@ -712,50 +1870,347 @@
 
         uploadButton.disabled = true;
         try {
-          var documentRecord = {
-            id: window.crypto && window.crypto.randomUUID ? window.crypto.randomUUID() :
-              Date.now().toString(36) + Math.random().toString(36).slice(2),
-            course: course,
-            fileName: file.name,
-            size: file.size,
-            uploadedAt: Date.now(),
-            blob: file
-          };
-          await saveDocument(documentRecord);
-          files.unshift(documentRecord);
-          objectUrls.set(documentRecord.id, URL.createObjectURL(file));
+          var formData = new FormData();
+          formData.append("course", course);
+          formData.append("subject", subjectInput.value);
+          formData.append("file", file);
+
+          var created = await apiRequest("/api/documents", {
+            method: "POST",
+            body: formData
+          });
           form.reset();
-          render();
+          await loadDocuments(1);
+          showNotice('Đã tải lên tài liệu "' + created.fileName + '".', "success");
         } catch (error) {
-          showNotice(error.name === "QuotaExceededError"
-            ? "Bộ nhớ trình duyệt đã đầy. Hãy xóa bớt tài liệu rồi thử lại."
-            : (error.message || "Không thể lưu file. Vui lòng thử lại."));
+          showNotice(error.message || "Không thể lưu file. Vui lòng thử lại.");
         } finally {
           uploadButton.disabled = false;
         }
       });
 
-      searchInput.addEventListener("input", render);
-
-      openDatabase()
-        .then(function (openedDatabase) {
-          database = openedDatabase;
-          database.onversionchange = function () { database.close(); };
-          return readAllDocuments();
-        })
-        .then(function (savedFiles) {
-          // GHI CHÚ: Gộp PDF có sẵn trong code với tài liệu người dùng đã tải lên trên trình duyệt.
-          files = savedFiles.concat(bundledFiles);
-          files.forEach(function (file) {
-            if (!file.bundled) {
-              objectUrls.set(file.id, URL.createObjectURL(file.blob));
-            }
+      editDocForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        if (!editingDocId) return;
+        setBoxFeedback(editFeedback, "");
+        var course = editCourseInput.value.trim();
+        if (!course) {
+          setBoxFeedback(editFeedback, "Tên học phần không được để trống.");
+          editCourseInput.focus();
+          return;
+        }
+        editDocSubmit.disabled = true;
+        try {
+          await apiRequest("/api/documents/" + encodeURIComponent(editingDocId), {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              course: course,
+              subject: editSubjectInput.value
+            })
           });
-          render();
-        })
-        .catch(function (error) {
-          showNotice(error.message || "Không thể tải thư viện. Trình duyệt có thể đang chặn bộ nhớ cục bộ.");
+          closeAllModals();
+          await loadDocuments(currentPage);
+          showNotice("Đã cập nhật thông tin tài liệu.", "success");
+        } catch (error) {
+          setBoxFeedback(editFeedback, error.message || "Không thể cập nhật tài liệu.");
+        } finally {
+          editDocSubmit.disabled = false;
+        }
+      });
+
+      changePasswordForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        setBoxFeedback(passwordFeedback, "");
+        var cur = currentPasswordInput.value;
+        var next = newPasswordInput.value;
+        var conf = confirmNewPasswordInput.value;
+        if (!cur) {
+          setBoxFeedback(passwordFeedback, "Vui lòng nhập mật khẩu hiện tại.");
+          return;
+        }
+        if (next.length < 6) {
+          setBoxFeedback(passwordFeedback, "Mật khẩu mới phải có ít nhất 6 ký tự.");
+          return;
+        }
+        if (next !== conf) {
+          setBoxFeedback(passwordFeedback, "Mật khẩu xác nhận không khớp.");
+          return;
+        }
+        changePasswordSubmit.disabled = true;
+        try {
+          await apiRequest("/api/auth/change-password", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ currentPassword: cur, newPassword: next })
+          });
+          changePasswordForm.reset();
+          closeAllModals();
+          showNotice("Đổi mật khẩu thành công!", "success");
+        } catch (error) {
+          setBoxFeedback(passwordFeedback, error.message || "Không thể đổi mật khẩu.");
+        } finally {
+          changePasswordSubmit.disabled = false;
+        }
+      });
+
+      forgotForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        setBoxFeedback(authFeedback, "");
+        var email = forgotEmailInput.value.trim().toLowerCase();
+        if (!isValidEmail(email)) {
+          setBoxFeedback(authFeedback, "Vui lòng nhập địa chỉ email hợp lệ.");
+          forgotEmailInput.focus();
+          return;
+        }
+        forgotSubmitButton.disabled = true;
+        try {
+          var res = await apiRequest("/api/auth/forgot-password", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: email })
+          });
+          resetStepFields.hidden = false;
+          var infoMsg = res.message || "Đã gửi mã đặt lại mật khẩu.";
+          if (res.devResetCode) {
+            infoMsg += " Mã test (dev): " + res.devResetCode;
+            resetCodeInput.value = res.devResetCode;
+          }
+          setBoxFeedback(authFeedback, infoMsg, true);
+          resetNewPasswordInput.focus();
+        } catch (error) {
+          setBoxFeedback(authFeedback, error.message || "Không thể gửi yêu cầu đặt lại mật khẩu.");
+        } finally {
+          forgotSubmitButton.disabled = false;
+        }
+      });
+
+      resetSubmitButton.addEventListener("click", async function () {
+        setBoxFeedback(authFeedback, "");
+        var email = forgotEmailInput.value.trim().toLowerCase();
+        var code = resetCodeInput.value.trim();
+        var newPass = resetNewPasswordInput.value;
+        if (!code) {
+          setBoxFeedback(authFeedback, "Vui lòng nhập mã xác nhận.");
+          resetCodeInput.focus();
+          return;
+        }
+        if (newPass.length < 6) {
+          setBoxFeedback(authFeedback, "Mật khẩu mới phải có ít nhất 6 ký tự.");
+          resetNewPasswordInput.focus();
+          return;
+        }
+        resetSubmitButton.disabled = true;
+        try {
+          await apiRequest("/api/auth/reset-password", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: email, code: code, newPassword: newPass })
+          });
+          setAuthMode("login");
+          loginEmailInput.value = email;
+          setBoxFeedback(authFeedback, "Đặt lại mật khẩu thành công! Hãy đăng nhập bằng mật khẩu mới.", true);
+        } catch (error) {
+          setBoxFeedback(authFeedback, error.message || "Không thể đặt lại mật khẩu.");
+        } finally {
+          resetSubmitButton.disabled = false;
+        }
+      });
+
+      openLoginButton.addEventListener("click", function () { openAuthModal("login"); });
+      openRegisterButton.addEventListener("click", function () { openAuthModal("register"); });
+      bannerLoginButton.addEventListener("click", function () { openAuthModal("login"); });
+      bannerRegisterButton.addEventListener("click", function () { openAuthModal("register"); });
+      tabLogin.addEventListener("click", function () { setAuthMode("login"); });
+      tabRegister.addEventListener("click", function () { setAuthMode("register"); });
+      switchToRegisterButton.addEventListener("click", function () { setAuthMode("register"); });
+      switchToLoginButton.addEventListener("click", function () { setAuthMode("login"); });
+      switchToForgotButton.addEventListener("click", function () { setAuthMode("forgot"); });
+      backToLoginButton.addEventListener("click", function () { setAuthMode("login"); });
+
+      openPasswordButton.addEventListener("click", function () {
+        changePasswordForm.reset();
+        setBoxFeedback(passwordFeedback, "");
+        openBackdrop(passwordModalBackdrop);
+        currentPasswordInput.focus();
+      });
+
+      openAdminButton.addEventListener("click", function () {
+        openBackdrop(adminModalBackdrop);
+        loadAdminUsers();
+      });
+
+      modalCloseButton.addEventListener("click", closeAllModals);
+      passwordModalClose.addEventListener("click", closeAllModals);
+      editModalClose.addEventListener("click", closeAllModals);
+      adminModalClose.addEventListener("click", closeAllModals);
+
+      [modalBackdrop, passwordModalBackdrop, editModalBackdrop, adminModalBackdrop].forEach(function (bd) {
+        bd.addEventListener("click", function (event) {
+          if (event.target === bd) closeAllModals();
         });
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeAllModals();
+      });
+
+      document.querySelectorAll("[data-toggle-password]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var input = document.getElementById(button.getAttribute("data-toggle-password"));
+          if (!input) return;
+          var showing = input.type === "text";
+          input.type = showing ? "password" : "text";
+          button.setAttribute("aria-label", showing ? "Hiện mật khẩu" : "Ẩn mật khẩu");
+        });
+      });
+
+      loginForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        setBoxFeedback(authFeedback, "");
+        var email = loginEmailInput.value.trim().toLowerCase();
+        var password = loginPasswordInput.value;
+
+        if (!email || !isValidEmail(email)) {
+          setBoxFeedback(authFeedback, "Vui lòng nhập địa chỉ email hợp lệ.");
+          loginEmailInput.focus();
+          return;
+        }
+        if (!password) {
+          setBoxFeedback(authFeedback, "Vui lòng nhập mật khẩu.");
+          loginPasswordInput.focus();
+          return;
+        }
+
+        loginSubmitButton.disabled = true;
+        try {
+          var result = await apiRequest("/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: email,
+              password: password,
+              remember: loginRememberInput.checked
+            })
+          });
+
+          currentUser = result.user;
+          loginForm.reset();
+          loginRememberInput.checked = true;
+          closeAllModals();
+          renderAuthUI();
+          await loadDocuments(1);
+          showNotice("Xin chào " + currentUser.name + "! Bạn đã đăng nhập thành công.", "success");
+        } catch (error) {
+          setBoxFeedback(authFeedback, error.message || "Không thể đăng nhập lúc này. Vui lòng thử lại.");
+        } finally {
+          loginSubmitButton.disabled = false;
+        }
+      });
+
+      registerForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        setBoxFeedback(authFeedback, "");
+        var name = registerNameInput.value.trim();
+        var email = registerEmailInput.value.trim().toLowerCase();
+        var password = registerPasswordInput.value;
+        var confirmPassword = registerConfirmInput.value;
+
+        if (name.length < 2) {
+          setBoxFeedback(authFeedback, "Họ và tên cần có ít nhất 2 ký tự.");
+          registerNameInput.focus();
+          return;
+        }
+        if (!isValidEmail(email)) {
+          setBoxFeedback(authFeedback, "Vui lòng nhập địa chỉ email hợp lệ.");
+          registerEmailInput.focus();
+          return;
+        }
+        if (password.length < 6) {
+          setBoxFeedback(authFeedback, "Mật khẩu phải có ít nhất 6 ký tự.");
+          registerPasswordInput.focus();
+          return;
+        }
+        if (password !== confirmPassword) {
+          setBoxFeedback(authFeedback, "Mật khẩu xác nhận không khớp.");
+          registerConfirmInput.focus();
+          return;
+        }
+
+        registerSubmitButton.disabled = true;
+        try {
+          var result = await apiRequest("/api/auth/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: name,
+              email: email,
+              password: password
+            })
+          });
+
+          currentUser = result.user;
+          registerForm.reset();
+          closeAllModals();
+          renderAuthUI();
+          await loadDocuments(1);
+          var roleHint = currentUser.role === "admin" ? " (Bạn được cấp quyền Admin đầu tiên!)" : "";
+          showNotice("Tạo tài khoản thành công! Chào mừng " + currentUser.name + "." + roleHint, "success");
+        } catch (error) {
+          setBoxFeedback(authFeedback, error.message || "Không thể tạo tài khoản lúc này. Vui lòng thử lại.");
+        } finally {
+          registerSubmitButton.disabled = false;
+        }
+      });
+
+      logoutButton.addEventListener("click", async function () {
+        try {
+          await apiRequest("/api/auth/logout", { method: "POST" });
+        } catch (error) {
+          // Bỏ qua lỗi mạng khi đăng xuất cục bộ
+        }
+        currentUser = null;
+        renderAuthUI();
+        try {
+          await loadDocuments(1);
+        } catch (error) {
+          files = [];
+          totalCount = 0;
+          render();
+        }
+        showNotice("Bạn đã đăng xuất khỏi tài khoản.", "success");
+      });
+
+      searchInput.addEventListener("input", function () {
+        if (searchDebounce) window.clearTimeout(searchDebounce);
+        searchDebounce = window.setTimeout(function () { loadDocuments(1); }, 250);
+      });
+      filterSubject.addEventListener("change", function () { loadDocuments(1); });
+      prevPageButton.addEventListener("click", function () {
+        if (currentPage > 1) loadDocuments(currentPage - 1);
+      });
+      nextPageButton.addEventListener("click", function () {
+        if (currentPage < totalPages) loadDocuments(currentPage + 1);
+      });
+
+      async function bootstrap() {
+        try {
+          var sessionData = await apiRequest("/api/auth/me");
+          currentUser = sessionData ? sessionData.user : null;
+          renderAuthUI();
+          await loadDocuments(1);
+        } catch (error) {
+          currentUser = null;
+          files = bundledFallbackFiles.slice();
+          totalCount = files.length;
+          currentPage = 1;
+          totalPages = 1;
+          renderAuthUI();
+          render();
+        }
+      }
+
+      bootstrap();
     }());
   </script>
 </body>
