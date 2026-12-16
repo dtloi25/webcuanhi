@@ -70,7 +70,21 @@ BUNDLED_FILES = [
         "bundled": True,
         "canEdit": False,
         "canDelete": False,
-    }
+    },
+    {
+        "id": "kt-chinh-tri-mac-lenin",
+        "course": "Kinh tế chính trị Mác - Lênin",
+        "subject": "Kinh tế - Kế toán",
+        "ownerId": None,
+        "ownerName": "Hệ thống",
+        "fileName": "tài liệu ôn tập kinh tế chính trị mac lênnin.pdf",
+        "fileUrl": "/file/kinh-te-chinh-tri-mac-lenin.pdf",
+        "size": 675950,
+        "uploadedAt": 0,
+        "bundled": True,
+        "canEdit": False,
+        "canDelete": False,
+    },
 ]
 
 app = FastAPI(title="Thư viện học liệu API", version="2.0.0")
