@@ -883,11 +883,6 @@
       letter-spacing: .04em;
     }
 
-    .file-tag.docx {
-      color: #356a91;
-      background: #edf7ff;
-    }
-
     .file-size { color: #8995a8; font-size: 12px; }
 
     .delete-button {
@@ -1391,9 +1386,9 @@
           subject: "Khác",
           ownerId: null,
           ownerName: "Hệ thống",
-          fileName: "KTLDCB.docx",
-          fileUrl: "file/KTLDCB.docx",
-          size: 87344,
+          fileName: "KTLDCB.pdf",
+          fileUrl: "file/KTLDCB.pdf",
+          size: 264351,
           uploadedAt: 0,
           bundled: true,
           canEdit: false,
@@ -1722,7 +1717,6 @@
           pdfTag.className = "file-tag";
           var fileType = file.fileName.split(".").pop().toUpperCase();
           pdfTag.textContent = fileType;
-          if (fileType === "DOCX") pdfTag.classList.add("docx");
           var fileName = document.createElement("span");
           fileName.className = "file-name";
           fileName.textContent = file.fileName;
