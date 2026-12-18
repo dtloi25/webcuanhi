@@ -883,6 +883,11 @@
       letter-spacing: .04em;
     }
 
+    .file-tag.docx {
+      color: #356a91;
+      background: #edf7ff;
+    }
+
     .file-size { color: #8995a8; font-size: 12px; }
 
     .delete-button {
@@ -1379,6 +1384,20 @@
           bundled: true,
           canEdit: false,
           canDelete: false
+        },
+        {
+          id: "ktldcb",
+          course: "KTLDCB",
+          subject: "Khác",
+          ownerId: null,
+          ownerName: "Hệ thống",
+          fileName: "KTLDCB.docx",
+          fileUrl: "file/KTLDCB.docx",
+          size: 87344,
+          uploadedAt: 0,
+          bundled: true,
+          canEdit: false,
+          canDelete: false
         }
       ];
       var apiBase = (window.location.protocol === "file:" || window.location.port === "5500")
@@ -1698,10 +1717,12 @@
           link.href = file.fileUrl.startsWith("/") ? (apiBase + file.fileUrl) : file.fileUrl;
           link.target = "_blank";
           link.rel = "noopener";
-          link.setAttribute("aria-label", "Mở file PDF " + file.fileName);
+          link.setAttribute("aria-label", "Mở tài liệu " + file.fileName);
           var pdfTag = document.createElement("span");
           pdfTag.className = "file-tag";
-          pdfTag.textContent = "PDF";
+          var fileType = file.fileName.split(".").pop().toUpperCase();
+          pdfTag.textContent = fileType;
+          if (fileType === "DOCX") pdfTag.classList.add("docx");
           var fileName = document.createElement("span");
           fileName.className = "file-name";
           fileName.textContent = file.fileName;

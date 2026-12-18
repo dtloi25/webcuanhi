@@ -85,6 +85,20 @@ BUNDLED_FILES = [
         "canEdit": False,
         "canDelete": False,
     },
+    {
+        "id": "ktldcb",
+        "course": "KTLDCB",
+        "subject": "Khác",
+        "ownerId": None,
+        "ownerName": "Hệ thống",
+        "fileName": "KTLDCB.docx",
+        "fileUrl": "/file/KTLDCB.docx",
+        "size": 87344,
+        "uploadedAt": 0,
+        "bundled": True,
+        "canEdit": False,
+        "canDelete": False,
+    },
 ]
 
 app = FastAPI(title="Thư viện học liệu API", version="2.0.0")
